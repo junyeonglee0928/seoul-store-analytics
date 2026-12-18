@@ -97,3 +97,5 @@ seoul_store_analytics/
 - **BigQuery**: 원천 데이터 적재 및 SQL 기반 데이터 가공
 - **dbt**: 분석 목적별 Mart 모델 및 데이터 품질 테스트
 - **Looker Studio**: 서울 상권 분석 대시보드
+- **Dashboard PDF**: 대시보드 전체 화면 및 분석 결과
+- **Dashboard URL**: Looker Studio 대시보드 공유 링크
