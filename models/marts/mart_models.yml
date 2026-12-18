@@ -1,0 +1,152 @@
+version: 2
+
+models:
+  - name: mart_area_traffic_sales
+    description: "상권별 유동인구와 매출을 비교하여 기회 상권을 분류한 모델"
+    columns:
+      - name: area_code
+        description: "상권 코드"
+        data_tests:
+          - not_null
+          - unique
+
+      - name: area_name
+        description: "상권명"
+        data_tests:
+          - not_null
+
+      - name: total_floating_population
+        description: "총 유동인구"
+        data_tests:
+          - not_null
+
+      - name: total_sales_amount
+        description: "총 매출액"
+        data_tests:
+          - not_null
+
+      - name: total_sales_count
+        description: "총 매출 건수"
+        data_tests:
+          - not_null
+
+      - name: area_category
+        description: "유동인구와 매출 중앙값을 기준으로 분류한 상권 유형"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 기회 상권
+                  - 우수 상권
+                  - 비효율 상권
+                  - 저활성 상권
+
+  - name: mart_area_industry_saturation
+    description: "상권별 업종 점포 수와 점포당 매출액을 비교하여 업종 포화도를 분류한 모델"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - area_code
+              - industry_code
+    columns:
+      - name: area_code
+        description: "상권 코드"
+        data_tests:
+          - not_null
+
+      - name: industry_code
+        description: "업종 코드"
+        data_tests:
+          - not_null
+
+      - name: industry_name
+        description: "업종명"
+        data_tests:
+          - not_null
+
+      - name: store_count
+        description: "상권 내 업종별 점포 수"
+        data_tests:
+          - not_null
+
+      - name: total_sales_amount
+        description: "상권 내 업종별 총 매출액"
+        data_tests:
+          - not_null
+
+      - name: total_sales_count
+        description: "상권 내 업종별 총 매출 건수"
+        data_tests:
+          - not_null
+
+      - name: saturation_category
+        description: "점포 수와 점포당 매출액의 업종별 중앙값을 기준으로 분류한 상권 유형"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 포화 상권
+                  - 진입 기회 상권
+                  - 경쟁력 있는 상권
+                  - 저활성 상권
+
+  - name: mart_area_time_analysis
+    description: "상권별 시간대 유동인구와 매출 비중의 차이를 분석한 모델"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - area_code
+              - time_slot
+    columns:
+      - name: area_code
+        description: "상권 코드"
+        data_tests:
+          - not_null
+
+      - name: area_name
+        description: "상권명"
+        data_tests:
+          - not_null
+
+      - name: time_slot
+        description: "시간대 구분"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 00~06시
+                  - 06~11시
+                  - 11~14시
+                  - 14~17시
+                  - 17~21시
+                  - 21~24시
+
+      - name: floating_population
+        description: "해당 시간대 유동인구"
+        data_tests:
+          - not_null
+
+      - name: sales_amount
+        description: "해당 시간대 매출액"
+        data_tests:
+          - not_null
+
+      - name: floating_population_ratio
+        description: "전체 유동인구 중 해당 시간대 유동인구 비중"
+        data_tests:
+          - not_null
+
+      - name: sales_ratio
+        description: "전체 매출액 중 해당 시간대 매출 비중"
+        data_tests:
+          - not_null
+
+      - name: sales_population_gap
+        description: "매출 비중과 유동인구 비중의 차이"
+        data_tests:
+          - not_null
